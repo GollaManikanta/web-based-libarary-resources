@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Project Gallery</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 20px;
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    /* Grid Gallery */
+    .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 15px;
+    }
+
+    .gallery img {
+        width: 100%;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .gallery img:hover {
+        transform: scale(1.05);
+    }
+
+    /* Modal Styling */
+    .modal {
+        display: none;
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.8);
+        justify-content: center;
+        align-items: center;
+    }
+
+    .modal img {
+        width: 80%;
+        max-width: 500px;
+        border-radius: 10px;
+    }
+</style>
+
+</head>
+<body>
+
+<h2>Student Project Image Gallery</h2>
+
+<div class="gallery">
+    <img src="https://via.placeholder.com/300" alt="Project 1">
+    <img src="https://via.placeholder.com/301" alt="Project 2">
+    <img src="https://via.placeholder.com/302" alt="Project 3">
+    <img src="https://via.placeholder.com/303" alt="Project 4">
+</div>
+
+<!-- Modal -->
+<div class="modal" id="modal">
+    <img id="modalImage" src="">
+</div>
+
+<script>
+    const modal = document.getElementById("modal");
+    const modalImg = document.getElementById("modalImage");
+
+    document.querySelectorAll(".gallery img").forEach(img => {
+        img.onclick = () => {
+            modal.style.display = "flex";
+            modalImg.src = img.src;
+        };
+    });
+
+    modal.onclick = () => {
+        modal.style.display = "none";
+    };
+</script>
+
+</body>
+</html>
